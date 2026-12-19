@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>2027학년도 학급담임 및 업무 희망원</title><meta name="theme-color" content="#173f35"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="style.css?v=4"></head><body>
+<title>2027학년도 학급담임 및 업무 희망원</title><meta name="theme-color" content="#173f35"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="style.css?v=5"></head><body>
 <div class="app" id="app">
 <aside class="side"><div class="brand"><p class="school">구월중학교 교무기획부</p><h1>2027학년도 <br>학급담임 및 업무 희망원</h1></div>
-  <p class="due">제출 마감 <b id="due">12월 25일(금) 23:59</b></p>
+  <p class="due">제출 마감 <b id="due">12월 24일(목) 16:30</b></p>
   <nav id="nav" hidden aria-label="작성 항목"><p class="me" id="who"></p><ol><li><a href="#sec1" data-s="1">인적사항</a></li><li><a href="#sec2" data-s="2">보직 희망</a></li><li><a href="#sec3" data-s="3">업무분장 희망</a></li><li><a href="#sec4" data-s="4">담임 희망</a></li><li><a href="#sec5" data-s="5">교과담임 희망 학년</a></li><li><a href="#sec6" data-s="6">최근 5년 경력</a></li><li><a href="#sec7" data-s="7">기타</a></li></ol></nav>
 </aside>
 <main>
@@ -30,10 +30,12 @@
       <p class="tip" id="away" hidden>전출 예정이나 휴직이면 아래 희망 칸은 비워 두어도 제출할 수 있습니다.</p>
     </section>
     <section class="sec" id="sec2"><div class="sh"><span class="no">2</span><div><h2>보직 희망</h2><p class="sub">부장교사를 맡을 뜻이 있는지 먼저 알려 주세요.</p></div></div>
+      <button type="button" class="tbl" data-tbl>2026학년도 업무분장표 보기</button>
       <div class="f"><span class="lab">보직(부장교사) <span class="req" title="필수">*</span></span><div class="seg" id="g_head"><label><input type="radio" name="head" value="희망"><span>희망함</span></label><label><input type="radio" name="head" value="비희망"><span>희망하지 않음</span></label></div></div>
       <div id="headbox" hidden><div class="g3" data-rank="b" data-opts="교무기획,연구혁신,창의학력,안전생활,인성복지,보건체육,환경과학,교육정보,진로상담,1학년,2학년,3학년" data-label="지망"></div></div>
     </section>
     <section class="sec" id="sec3"><div class="sh"><span class="no">3</span><div><h2>업무분장 희망</h2><p class="sub">2026학년도 업무 기준이며, 업무분장 조정 과정에서 바뀔 수 있습니다.</p></div></div>
+      <button type="button" class="tbl" data-tbl>2026학년도 업무분장표 보기</button>
       <p class="tip" id="headtip" hidden>각 부서의 <b>부장 업무</b>도 목록에서 고를 수 있습니다. 보직을 맡지 않게 될 경우에 대비해 다른 업무도 함께 골라 주세요.</p>
       <div id="duties"></div>
     </section>
@@ -58,6 +60,8 @@
     <div class="btns"><button type="button" id="dl" hidden>한글 파일</button><button type="button" id="prt">출력하기</button><button class="main" id="save">제출하기</button></div></div></div>
 </form>
 </main></div>
+<dialog id="tbl" aria-labelledby="tblh"><div class="dh"><div><h2 id="tblh">2026학년도 업무분장표</h2><p class="sub">2027학년도 업무분장을 조정하는 과정에서 바뀔 수 있습니다.</p></div><button type="button" id="tblx">닫기</button></div>
+  <div class="dj"><label for="tbld">부서</label><select id="tbld"></select></div><div class="db" id="tblb"></div></dialog>
 <script src="lib/jszip.min.js"></script><script src="duties.js?v=4"></script><script src="print.js?v=6"></script><script src="hwpx.js?v=6"></script>
 <script>
 const API=window.HM_API||'https://script.google.com/macros/s/AKfycbwW_Q7a6Bo-d7R-WkmeBObeO50aNnJj0hALXDH_qjAvKa_7nZxz9jG7DysskeoXvQiT/exec';
@@ -97,12 +101,19 @@ function lack(o){const m=[],away=/전출|휴직/.test(o.plan),q=(c,id,n)=>{if(c)
   ['d','h','s','b'].forEach(k=>{q(!o[k+'1']&&(o[k+'2']||o[k+'3'])&&!m.some(x=>x[0]===k+'1'),k+'1','1지망부터 차례로 선택');q(!o[k+'2']&&o[k+'3'],k+'2','2지망부터 차례로 선택')});const O=['subj','phone','arrive','g_head','b1','b2','d1','d2','g_hr','why','h1','h2','s1','s2'];return m.sort((a,b)=>O.indexOf(a[0])-O.indexOf(b[0]))}
 const say=(id,t,c)=>{$(id).textContent=t;$(id).className='msg '+(c||'')};
 const dueText=d=>{const [a,t]=d.text.split(' '),[y,m,dd]=a.split('-').map(Number);return`${m}월 ${dd}일(${'일월화수목금토'[new Date(y,m-1,dd).getDay()]}) ${t}`};
-function enter(r){MINE=r.mine;CLOSED=r.due.closed;const p=r.pre||{};
+function enter(r){WHO={};(r.who||[]).forEach(([d,n])=>(WHO[dutyKey(d)]??=[]).push(n));MINE=r.mine;CLOSED=r.due.closed;const p=r.pre||{};
   if(MINE)fill(MINE);else{const[a,...b]=String(p.duty||'').split('_'),hd=p.head==='부장'||/업무총괄|학년부장/.test(p.duty),g=/^(\d)-/.exec(p.home||'');
     const subj=/사회|지리/.test(p.subj)?'사회':/과학|물리|화학|생물/.test(p.subj)?'과학':p.subj==='도덕윤리'?'도덕':p.subj;
     fill({subj,arrive:p.arrive||'',years:years(p.arrive||''),w1:p.duty?`2026 ${DEPT[a]||a+'부'} ${b.join('_').replace(/\s*\/\s*/g,'/')}`:'',k1:hd?`2026 ${DEPT[a]||a+'부'}장`:'',r1:g?`2026 ${g[1]}학년 담임`:''})}
   $('arrnote').hidden=!(MINE?MINE.arrive:p.arrive);DIRTY=false;$('login').hidden=true;$('form').hidden=false;$('nav').hidden=false;$('app').classList.add('in');$('who').textContent=ME.name+' 선생님';
   say('smsg',CLOSED?'제출 기간이 끝나 고칠 수 없습니다. 한글 파일은 내려받을 수 있습니다.':MINE?'제출한 내용입니다. 고치면 다시 제출해 주세요.':'','');paint();scrollTo(0,0)}
+// 2026 업무분장표: 업무는 duties.js, 담당자 이름은 로그인한 뒤 서버에서만 받는다
+let WHO={};
+const dutyKey=s=>{const[a,...b]=s.split('_'),n=b.join('_').replace(/\s*\/\s*/g,'/');return (DEPT[a]||a+'부')+'_'+(/^(업무총괄|학년부장)$/.test(n)?'부장':n)};
+function table(){const g=$('tbld').value;$('tblb').innerHTML=DUTIES.filter(x=>!g||x.dept===g).map(x=>`<section><h3>${E(x.dept)}</h3>${x.items.map(i=>{const w=WHO[x.dept+'_'+i.n]||[];return `<div class="dr${w.includes(ME.name)?' my':''}"><b>${E(i.n)}</b><span class="dw">${E(w.join(', '))}</span><p>${E(i.d.join(', '))}</p></div>`}).join('')}</section>`).join('');$('tblb').scrollTop=0}
+$('tbld').innerHTML='<option value="">전체 부서</option>'+DUTIES.map(x=>`<option>${E(x.dept)}</option>`).join('');$('tbld').onchange=table;
+document.querySelectorAll('[data-tbl]').forEach(b=>b.onclick=()=>{$('tbld').value='';table();$('tbl').showModal();$('tblb').scrollTop=0});
+$('tblx').onclick=()=>$('tbl').close();$('tbl').onclick=e=>{if(e.target===$('tbl'))$('tbl').close()};
 let step='open';
 $('login').onsubmit=async e=>{e.preventDefault();const name=$('nm').value.replace(/\s+/g,''),pin=$('pw').value;
   if(!/^\d{4}$/.test(pin))return say('lmsg','비밀번호는 숫자 4자리로 입력해 주세요.','bad');
