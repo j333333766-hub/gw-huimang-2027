@@ -57,7 +57,7 @@
     <div class="btns"><button type="button" id="dl" hidden>한글 파일</button><button type="button" id="prt">출력하기</button><button class="main" id="save">제출하기</button></div></div></div>
 </form>
 </main></div>
-<script src="lib/jszip.min.js"></script><script src="duties.js?v=4"></script><script src="print.js?v=5"></script><script src="hwpx.js?v=5"></script>
+<script src="lib/jszip.min.js"></script><script src="duties.js?v=4"></script><script src="print.js?v=6"></script><script src="hwpx.js?v=6"></script>
 <script>
 const API=window.HM_API||'https://script.google.com/macros/s/AKfycbwW_Q7a6Bo-d7R-WkmeBObeO50aNnJj0hALXDH_qjAvKa_7nZxz9jG7DysskeoXvQiT/exec';
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -68,7 +68,7 @@ let ME=null,MINE=null,DIRTY=false,CLOSED=false;
 // 칸 만들기
 $('duties').innerHTML=[1,2,3].map(i=>`<div class="duty f"><label for="d${i}">${i}지망${i===1?' <span class="req" title="필수">*</span>':''}</label><select id="d${i}"><option value="">선택</option>${DUTIES.map(g=>`<optgroup label="${E(g.dept)}">${g.items.map(x=>`<option value="${E(g.dept+'_'+x.n)}">${E(g.dept)} ${E(x.n)}</option>`).join('')}</optgroup>`).join('')}</select><div class="desc" id="dd${i}" hidden></div></div>`).join('');
 document.querySelectorAll('[data-rank]').forEach(b=>{const k=b.dataset.rank;b.innerHTML=[1,2,3].map(i=>`<div class="f"><label for="${k}${i}">${i}${b.dataset.label}</label><select id="${k}${i}"><option value="">선택</option>${b.dataset.opts.split(',').map(o=>`<option>${o}</option>`).join('')}</select></div>`).join('')});
-$('career').innerHTML=`<div class="cg" id="cgw">${[['w','부서·업무'],['k','부장'],['r','담임']].map(([k,n])=>`<fieldset><legend>${n}</legend><div class="tot"><label for="${k}t">구월중 총</label><input id="${k}t" inputmode="numeric" maxlength="2"><span>년</span></div>${[1,2,3].map(i=>`<input id="${k}${i}" maxlength="28" aria-label="구월중 ${n} 경력 ${i}">`).join('')}</fieldset>`).join('')}</div>`+
+$('career').innerHTML=`<div class="cg" id="cgw">${[['w','부서·업무'],['k','부장'],['r','담임']].map(([k,n])=>`<fieldset><legend>${n}</legend><div class="tot"><label for="${k}t">구월중 총</label><input id="${k}t" inputmode="numeric" maxlength="2"><span>년</span></div>${[1,2,3].map(i=>`<input id="${k}${i}" maxlength="26" aria-label="구월중 ${n} 경력 ${i}">`).join('')}</fieldset>`).join('')}</div>`+
  `<div class="cg" id="cgx" hidden>${[['w','부서·업무'],['k','부장'],['r','담임']].map(([k,n])=>`<fieldset><legend>이전 학교 ${n}</legend>${[1,2].map(i=>`<input id="${k}x${i}" maxlength="20" aria-label="이전 학교 ${n} 경력 ${i}">`).join('')}</fieldset>`).join('')}</div>`;
 // 2027.3.1.자 전입교사는 이전 학교 경력만, 그 전부터 근무한 분은 구월중 경력만 적는다
 const isNew=()=>$('arrive').value>='2027-03-01';
@@ -97,9 +97,9 @@ function lack(o){const m=[],away=/전출|휴직/.test(o.plan),q=(c,id,n)=>{if(c)
 const say=(id,t,c)=>{$(id).textContent=t;$(id).className='msg '+(c||'')};
 const dueText=d=>{const [a,t]=d.text.split(' '),[y,m,dd]=a.split('-').map(Number);return`${m}월 ${dd}일(${'일월화수목금토'[new Date(y,m-1,dd).getDay()]}) ${t}`};
 function enter(r){MINE=r.mine;CLOSED=r.due.closed;const p=r.pre||{};
-  if(MINE)fill(MINE);else{const[a,...b]=String(p.duty||'').split('_'),hd=p.head==='부장',g=/^(\d)-/.exec(p.home||'');
+  if(MINE)fill(MINE);else{const[a,...b]=String(p.duty||'').split('_'),hd=p.head==='부장'||/업무총괄|학년부장/.test(p.duty),g=/^(\d)-/.exec(p.home||'');
     const subj=/사회|지리/.test(p.subj)?'사회':/과학|물리|화학|생물/.test(p.subj)?'과학':p.subj==='도덕윤리'?'도덕':p.subj;
-    fill({subj,arrive:p.arrive||'',years:years(p.arrive||''),w1:p.duty?`2026 ${DEPT[a]||a+'부'} ${b.join('_').replace(/\s*\/\s*/g,'/')}`:'',k1:hd?`2026 ${a}부장`.replace('학년부장','학년부장'):'',r1:g?`2026 ${g[1]}학년 담임`:''})}
+    fill({subj,arrive:p.arrive||'',years:years(p.arrive||''),w1:p.duty?`2026 ${DEPT[a]||a+'부'} ${b.join('_').replace(/\s*\/\s*/g,'/')}`:'',k1:hd?`2026 ${DEPT[a]||a+'부'}장`:'',r1:g?`2026 ${g[1]}학년 담임`:''})}
   $('arrnote').hidden=!(MINE?MINE.arrive:p.arrive);DIRTY=false;$('login').hidden=true;$('form').hidden=false;$('nav').hidden=false;$('app').classList.add('in');$('who').textContent=ME.name+' 선생님';
   say('smsg',CLOSED?'제출 기간이 끝나 고칠 수 없습니다. 한글 파일은 내려받을 수 있습니다.':MINE?'제출한 내용입니다. 고치면 다시 제출해 주세요.':'','');paint();scrollTo(0,0)}
 let step='open';

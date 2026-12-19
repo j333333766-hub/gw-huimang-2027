@@ -10,7 +10,7 @@ function formMap(d){
   return M;
 }
 async function makeHwpx(d){
-  const z=await JSZip.loadAsync(await (await fetch('form.hwpx?v=5')).arrayBuffer());
+  const z=await JSZip.loadAsync(await (await fetch('form.hwpx?v=6')).arrayBuffer());
   const M=formMap(d);
   const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const out=new JSZip();
