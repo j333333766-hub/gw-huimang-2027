@@ -6,8 +6,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid 
 .wrap{overflow:auto;max-height:72vh}.nowrap{white-space:nowrap}.tabs button{margin:0 6px 10px 0;padding:6px 14px}.tabs .on{background:var(--acc);color:#fff}
 td button{padding:3px 9px;font-size:13px}.zero td{background:#fff5f4}.none{color:var(--sub)}.late{color:var(--bad);font-weight:600}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row input{width:auto}
 dialog{border:0;border-radius:12px;max-width:720px;width:92%;padding:20px}dialog::backdrop{background:#0006}dl{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:0 0 14px}dt{color:var(--sub);font-size:14px}dd{margin:0}</style></head><body>
-<header><div><h1>2027 업무희망원 현황</h1><span id="who"></span><button id="re" hidden>새로 읽기</button><button id="in">구글 로그인</button><button id="out" hidden>로그아웃</button></div></header>
-<main><div class="card" id="gate">교감·교무기획부장 계정으로 로그인하면 보입니다.</div>
+<header><div><h1>2027 업무희망원 현황</h1><span id="who"></span><button id="re" hidden>새로 읽기</button><button id="home">교직원 홈</button></div></header>
+<main><div class="card" id="gate">로그인을 확인하고 있습니다…</div>
 <div id="app" hidden>
  <div class="card"><p id="sum" style="font-size:18px;font-weight:700;margin:0 0 8px"></p><p id="miss" style="margin:0"></p></div>
  <p class="msg" id="msg" role="status"></p>
@@ -53,11 +53,10 @@ $('dueB').onclick=async()=>{const r=await call({action:'hm_admin_due',due:$('due
 $('addB').onclick=async()=>{const r=await call({action:'hm_admin_add',name:$('an').value,subj:$('as').value});if(!r.ok)return say(r.msg,true);$('an').value=$('as').value='';await load();say('명단에 추가했습니다.')};
 $('csv').onclick=()=>{const q=s=>{s=String(s??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'},a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob(['\ufeff'+[D.cols.map(c=>q(c[1])),...D.rows.map(r=>D.cols.map(c=>q(r[c[0]])))].map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.download='2027 업무희망원 응답.csv';a.click()};
-$('re').onclick=load;
+$('re').onclick=load;$('home').onclick=()=>location.href='https://j333333766-hub.github.io/gw-class-hours-2027/';
 if(window.HM_KEY){load()}else{
  const {initializeApp}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
  const auth=A.getAuth(initializeApp({apiKey:'AIzaSyDQCGNSR5iAl4Q83JXfF5sDXNCV357ox2I',authDomain:'guwol-staff-home.firebaseapp.com',projectId:'guwol-staff-home',appId:'1:276175836227:web:a54ad23197eab7c6f970f6'}));
- $('in').onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>{if(e.code!=='auth/popup-closed-by-user')$('gate').textContent='로그인하지 못했습니다: '+e.message});$('out').onclick=()=>A.signOut(auth);
- A.onAuthStateChanged(auth,u=>{$('in').hidden=!!u;$('out').hidden=!u;$('who').textContent=u?.displayName||'';token=async()=>u?u.getIdToken():'';D=null;if(u)load();else{$('app').hidden=true;$('re').hidden=true;$('gate').hidden=false;$('gate').textContent='교감·교무기획부장 계정으로 로그인하면 보입니다.'}});
+ A.onAuthStateChanged(auth,u=>{$('who').textContent=u?.displayName||'';token=async()=>u?u.getIdToken():'';D=null;if(u)load();else{$('app').hidden=true;$('re').hidden=true;$('gate').hidden=false;$('gate').innerHTML='교직원 홈에서 로그인한 뒤 <b>업무희망원</b> 메뉴로 들어오면 보입니다.<br><a href="https://j333333766-hub.github.io/gw-class-hours-2027/#m/huimang">교직원 홈으로 가기</a>'}});
 }
 </script></body></html>
