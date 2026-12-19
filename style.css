@@ -23,7 +23,7 @@ input[type=radio],input[type=checkbox]{width:18px;height:18px;min-height:0;paddi
 .seg{display:flex;gap:8px;border-radius:8px}.seg label{flex:1;margin:0;position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .seg span{display:grid;place-items:center;min-height:48px;padding:6px 8px;text-align:center;border:1px solid var(--field);border-radius:8px;font-size:15px;font-weight:500;line-height:1.3}
 .seg input:checked+span{background:var(--soft);border-color:var(--pri);color:var(--pri);font-weight:700;box-shadow:inset 0 0 0 1px var(--pri)}.seg input:focus-visible+span{outline:3px solid #7fb8a5;outline-offset:2px}
-.tip{background:var(--soft);border-radius:8px;padding:10px 14px;font-size:15px;margin-bottom:16px}
+.gap{margin:-4px 0 16px}.tip{background:var(--soft);border-radius:8px;padding:10px 14px;font-size:15px;margin-bottom:16px}
 .desc{font-size:14px;color:var(--sub);padding:8px 2px 0;line-height:1.6}
 .cg{display:grid;gap:18px;margin-bottom:12px}fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;font-weight:700;font-size:15px;margin-bottom:8px}fieldset>input{margin-bottom:8px}
 .tot{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:15px}.tot label{margin:0;font-weight:500;font-size:15px}.tot input{width:64px;text-align:center}

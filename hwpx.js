@@ -3,14 +3,14 @@ function formMap(d){
   const box=b=>b?'■':'□',p=s=>String(s||'').split('_');
   const [y,m,dd]=String(d.at).slice(0,10).split('-').map(Number),ar=String(d.arrive||'').split('-').map(Number);
   const M={성명:d.name,담당교과:d.subj,연락처:d.phone,부임일:ar.length===3?`${ar[0]}. ${ar[1]}. ${ar[2]}.`:'',근무년수:d.years,
-    정규:box(d.emp==='정규'),기간제:box(d.emp==='기간제'),전출:box(/전출/.test(d.plan)),휴직:box(/휴직/.test(d.plan)),복직:box(/복직/.test(d.plan)),
+    전출:box(/전출/.test(d.plan)),휴직:box(/휴직/.test(d.plan)),복직:box(/복직/.test(d.plan)),
     비담임:d.hr==='비담임 희망'?'○':'  ',비담임사유:d.why,부장희망:d.head==='희망'?'○':'  ',기타:d.etc,최근표창:d.award,작성일:`${y}. ${m}. ${dd}.`};
   [1,2,3].forEach(i=>{const q=p(d['d'+i]);M['업무'+i+'부서']=q[0]||'';M['업무'+i]=q.slice(1).join('_');M['담임'+i]=d['h'+i];M['교과'+i]=d['s'+i];M['부장'+i]=d['b'+i]});
   [['업무','w'],['부장','k'],['담임','r']].forEach(([n,k])=>{M[n+'경력총']=d[k+'t']||'  ';[1,2,3].forEach(i=>M[n+'경력'+i]=d[k+i]);[1,2].forEach(i=>M['전입'+n+i]=d[k+'x'+i])});
   return M;
 }
 async function makeHwpx(d){
-  const z=await JSZip.loadAsync(await (await fetch('form.hwpx?v=1')).arrayBuffer());
+  const z=await JSZip.loadAsync(await (await fetch('form.hwpx?v=5')).arrayBuffer());
   const M=formMap(d);
   const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const out=new JSZip();
