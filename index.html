@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>2027학년도 학급담임 및 업무 희망원</title><meta name="theme-color" content="#173f35"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="style.css?v=5"></head><body>
+<title>2027학년도 학급담임 및 업무 희망원</title><meta name="theme-color" content="#173f35"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="style.css?v=6"></head><body>
 <div class="app" id="app">
 <aside class="side"><div class="brand"><p class="school">구월중학교 교무기획부</p><h1>2027학년도 <br>학급담임 및 업무 희망원</h1></div>
   <p class="due">제출 마감 <b id="due">12월 24일(목) 16:30</b></p>
@@ -14,6 +14,7 @@
   <div class="f" id="pw2box" hidden><label for="pw2">비밀번호 한 번 더</label><input id="pw2" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div>
   <p class="msg" id="lmsg" role="status"></p>
   <button class="main wide" id="lbtn">시작하기</button>
+  <button type="button" class="wide tbl" data-tbl>2026학년도 업무분장 확인</button>
   <p class="notice"><b>작성 대상</b> 2027학년도에 구월중학교에서 근무하실 모든 선생님. 관내 전보내신서를 내셨거나 다른 학교 근무가 확정된 선생님은 작성하지 않으셔도 됩니다.</p>
   <p class="notice">업무 목록은 2026학년도 업무분장을 기준으로 합니다. 2027학년도 업무분장을 조정하는 과정에서 부서와 업무의 이름, 내용, 담당 인원이 바뀔 수 있습니다.</p>
 </form>
@@ -30,12 +31,10 @@
       <p class="tip" id="away" hidden>전출 예정이나 휴직이면 아래 희망 칸은 비워 두어도 제출할 수 있습니다.</p>
     </section>
     <section class="sec" id="sec2"><div class="sh"><span class="no">2</span><div><h2>보직 희망</h2><p class="sub">부장교사를 맡을 뜻이 있는지 먼저 알려 주세요.</p></div></div>
-      <button type="button" class="tbl" data-tbl>2026학년도 업무분장표 보기</button>
       <div class="f"><span class="lab">보직(부장교사) <span class="req" title="필수">*</span></span><div class="seg" id="g_head"><label><input type="radio" name="head" value="희망"><span>희망함</span></label><label><input type="radio" name="head" value="비희망"><span>희망하지 않음</span></label></div></div>
       <div id="headbox" hidden><div class="g3" data-rank="b" data-opts="교무기획,연구혁신,창의학력,안전생활,인성복지,보건체육,환경과학,교육정보,진로상담,1학년,2학년,3학년" data-label="지망"></div></div>
     </section>
     <section class="sec" id="sec3"><div class="sh"><span class="no">3</span><div><h2>업무분장 희망</h2><p class="sub">2026학년도 업무 기준이며, 업무분장 조정 과정에서 바뀔 수 있습니다.</p></div></div>
-      <button type="button" class="tbl" data-tbl>2026학년도 업무분장표 보기</button>
       <p class="tip" id="headtip" hidden>각 부서의 <b>부장 업무</b>도 목록에서 고를 수 있습니다. 보직을 맡지 않게 될 경우에 대비해 다른 업무도 함께 골라 주세요.</p>
       <div id="duties"></div>
     </section>
@@ -60,7 +59,8 @@
     <div class="btns"><button type="button" id="dl" hidden>한글 파일</button><button type="button" id="prt">출력하기</button><button class="main" id="save">제출하기</button></div></div></div>
 </form>
 </main></div>
-<dialog id="tbl" aria-labelledby="tblh"><div class="dh"><div><h2 id="tblh">2026학년도 업무분장표</h2><p class="sub">2027학년도 업무분장을 조정하는 과정에서 바뀔 수 있습니다.</p></div><button type="button" id="tblx">닫기</button></div>
+<button type="button" id="fab" data-tbl hidden>2026학년도 업무분장 확인</button>
+<dialog id="tbl" aria-labelledby="tblh"><div class="dh"><div><h2 id="tblh">2026학년도 업무분장표</h2><p class="sub">2027학년도 업무분장을 조정하는 과정에서 바뀔 수 있습니다.<span id="tbln"> 담당자 이름은 로그인한 뒤에 보입니다.</span></p></div><button type="button" id="tblx">닫기</button></div>
   <div class="dj"><label for="tbld">부서</label><select id="tbld"></select></div><div class="db" id="tblb"></div></dialog>
 <script src="lib/jszip.min.js"></script><script src="duties.js?v=4"></script><script src="print.js?v=6"></script><script src="hwpx.js?v=6"></script>
 <script>
@@ -105,14 +105,14 @@ function enter(r){WHO={};(r.who||[]).forEach(([d,n])=>(WHO[dutyKey(d)]??=[]).pus
   if(MINE)fill(MINE);else{const[a,...b]=String(p.duty||'').split('_'),hd=p.head==='부장'||/업무총괄|학년부장/.test(p.duty),g=/^(\d)-/.exec(p.home||'');
     const subj=/사회|지리/.test(p.subj)?'사회':/과학|물리|화학|생물/.test(p.subj)?'과학':p.subj==='도덕윤리'?'도덕':p.subj;
     fill({subj,arrive:p.arrive||'',years:years(p.arrive||''),w1:p.duty?`2026 ${DEPT[a]||a+'부'} ${b.join('_').replace(/\s*\/\s*/g,'/')}`:'',k1:hd?`2026 ${DEPT[a]||a+'부'}장`:'',r1:g?`2026 ${g[1]}학년 담임`:''})}
-  $('arrnote').hidden=!(MINE?MINE.arrive:p.arrive);DIRTY=false;$('login').hidden=true;$('form').hidden=false;$('nav').hidden=false;$('app').classList.add('in');$('who').textContent=ME.name+' 선생님';
+  $('arrnote').hidden=!(MINE?MINE.arrive:p.arrive);DIRTY=false;$('login').hidden=true;$('form').hidden=false;$('nav').hidden=false;$('fab').hidden=false;$('app').classList.add('in');$('who').textContent=ME.name+' 선생님';
   say('smsg',CLOSED?'제출 기간이 끝나 고칠 수 없습니다. 한글 파일은 내려받을 수 있습니다.':MINE?'제출한 내용입니다. 고치면 다시 제출해 주세요.':'','');paint();scrollTo(0,0)}
 // 2026 업무분장표: 업무는 duties.js, 담당자 이름은 로그인한 뒤 서버에서만 받는다
 let WHO={};
 const dutyKey=s=>{const[a,...b]=s.split('_'),n=b.join('_').replace(/\s*\/\s*/g,'/');return (DEPT[a]||a+'부')+'_'+(/^(업무총괄|학년부장)$/.test(n)?'부장':n)};
-function table(){const g=$('tbld').value;$('tblb').innerHTML=DUTIES.filter(x=>!g||x.dept===g).map(x=>`<section><h3>${E(x.dept)}</h3>${x.items.map(i=>{const w=WHO[x.dept+'_'+i.n]||[];return `<div class="dr${w.includes(ME.name)?' my':''}"><b>${E(i.n)}</b><span class="dw">${E(w.join(', '))}</span><p>${E(i.d.join(', '))}</p></div>`}).join('')}</section>`).join('');$('tblb').scrollTop=0}
+function table(){const g=$('tbld').value;$('tblb').innerHTML=DUTIES.filter(x=>!g||x.dept===g).map(x=>`<section><h3>${E(x.dept)}</h3>${x.items.map(i=>{const w=WHO[x.dept+'_'+i.n]||[];return `<div class="dr${w.includes(ME?.name)?' my':''}"><b>${E(i.n)}</b><span class="dw">${E(w.join(', '))}</span><p>${E(i.d.join(', '))}</p></div>`}).join('')}</section>`).join('');$('tblb').scrollTop=0}
 $('tbld').innerHTML='<option value="">전체 부서</option>'+DUTIES.map(x=>`<option>${E(x.dept)}</option>`).join('');$('tbld').onchange=table;
-document.querySelectorAll('[data-tbl]').forEach(b=>b.onclick=()=>{$('tbld').value='';table();$('tbl').showModal();$('tblb').scrollTop=0});
+document.querySelectorAll('[data-tbl]').forEach(b=>b.onclick=()=>{$('tbld').value='';$('tbln').hidden=!!ME;table();$('tbl').showModal();$('tblb').scrollTop=0});
 $('tblx').onclick=()=>$('tbl').close();$('tbl').onclick=e=>{if(e.target===$('tbl'))$('tbl').close()};
 let step='open';
 $('login').onsubmit=async e=>{e.preventDefault();const name=$('nm').value.replace(/\s+/g,''),pin=$('pw').value;
@@ -134,6 +134,7 @@ $('form').onsubmit=async e=>{e.preventDefault();if(CLOSED||$('save').disabled)re
   MINE=r.mine;DIRTY=JSON.stringify(read())!==sent;say('smsg','제출했습니다. 출력해서 서명한 뒤 교무기획부로 내 주세요.','ok');paint()};
 $('prt').onclick=()=>{const n=new Date(),z=x=>String(x).padStart(2,'0'),ok=MINE&&!DIRTY;printForm(ok?MINE:{...read(),name:ME.name,at:`${n.getFullYear()}-${z(n.getMonth()+1)}-${z(n.getDate())}`},!ok)};
 $('dl').onclick=()=>downloadHwpx(MINE).catch(e=>say('smsg','파일을 만들지 못했습니다: '+e.message,'bad'));
+new ResizeObserver(()=>document.documentElement.style.setProperty('--bar',document.querySelector('.bar').offsetHeight+'px')).observe(document.querySelector('.bar'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('.sec').forEach(x=>io.observe(x));
 addEventListener('beforeunload',e=>{if(DIRTY)e.preventDefault()});
 call({action:'hm_due'}).then(r=>{if(r.ok){$('due').textContent=dueText(r.due)+(r.due.closed?' (마감됨)':'')}});
