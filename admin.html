@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>업무희망원 현황 · 관리자</title><link rel="stylesheet" href="style.css?v=1">
+<style>header>div,main{max-width:1280px}header button{background:transparent;color:#fff;border-color:#9fb4d6;padding:5px 12px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#f0f4fa;white-space:nowrap;position:sticky;top:0}
+.wrap{overflow:auto;max-height:72vh}.nowrap{white-space:nowrap}.tabs button{margin:0 6px 10px 0;padding:6px 14px}.tabs .on{background:var(--acc);color:#fff}
+td button{padding:3px 9px;font-size:13px}.zero td{background:#fff5f4}.none{color:var(--sub)}.late{color:var(--bad);font-weight:600}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row input{width:auto}
+dialog{border:0;border-radius:12px;max-width:720px;width:92%;padding:20px}dialog::backdrop{background:#0006}dl{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:0 0 14px}dt{color:var(--sub);font-size:14px}dd{margin:0}</style></head><body>
+<header><div><h1>2027 업무희망원 현황</h1><span id="who"></span><button id="re" hidden>새로 읽기</button><button id="in">구글 로그인</button><button id="out" hidden>로그아웃</button></div></header>
+<main><div class="card" id="gate">교감·교무기획부장 계정으로 로그인하면 보입니다.</div>
+<div id="app" hidden>
+ <div class="card"><p id="sum" style="font-size:18px;font-weight:700;margin:0 0 8px"></p><p id="miss" style="margin:0"></p></div>
+ <p class="msg" id="msg" role="status"></p>
+ <div class="tabs" id="tabs"></div><div class="card"><div class="wrap" id="view"></div></div>
+ <div class="card"><h2>관리</h2><div class="row"><div><label for="due">제출 마감</label><input id="due" type="datetime-local"></div><button id="dueB">마감 바꾸기</button>
+ <div style="margin-left:24px"><label for="an">명단에 이름 추가</label><input id="an" placeholder="이름"> <input id="as" placeholder="담당 교과" aria-label="담당 교과"></div><button id="addB">추가</button></div>
+ <p style="margin:14px 0 0"><button id="csv">전체 내용 내려받기(엑셀용 CSV)</button> <a id="sheet" target="_blank" rel="noopener" style="margin-left:10px">응답 구글 시트 열기</a></p></div>
+</div></main>
+<dialog id="dlg"><h2 id="dT"></h2><dl id="dB"></dl><button id="dX">닫기</button></dialog>
+<script src="duties.js?v=1"></script>
+<script type="module">
+const API=window.HM_API||'https://script.google.com/macros/s/AKfycbwW_Q7a6Bo-d7R-WkmeBObeO50aNnJj0hALXDH_qjAvKa_7nZxz9jG7DysskeoXvQiT/exec';
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+let token=async()=>'',D=null,TAB='list';
+const call=async b=>{try{return await (await fetch(API,{method:'POST',body:JSON.stringify({...b,idToken:await token(),key:window.HM_KEY})})).json()}catch(e){return{ok:false,msg:'서버에 연결하지 못했습니다.'}}};
+const say=(t,bad)=>{$('msg').textContent=t||'';$('msg').className='msg '+(bad?'bad':'ok')};
+const nm=s=>E(String(s||'').replace('_',' '));
+async function load(){$('gate').hidden=false;if(!D)$('gate').textContent='불러오는 중입니다…';const r=await call({action:'hm_admin_list'});
+  if(!r.ok){$('app').hidden=true;$('gate').textContent=r.msg;return}D=r;$('gate').hidden=true;$('app').hidden=false;$('re').hidden=false;draw()}
+const by=()=>Object.fromEntries(D.rows.map(r=>[r.name,r]));
+const cnt=(keys,v)=>keys.map((k,i)=>[i+1,D.rows.filter(r=>r[k]===v)]);
+const cells=(keys,v)=>cnt(keys,v).map(([,a])=>`<td>${a.length?`<b>${a.length}</b> ${a.map(r=>E(r.name)).join(', ')}`:'<span class="none">-</span>'}</td>`).join('');
+const VIEWS={
+ list:['선생님별',()=>{const m=by();return `<table><tr><th>이름</th><th>교과</th><th>구분</th><th>업무 희망(1·2·3지망)</th><th>담임</th><th>교과 학년</th><th>부장</th><th>제출</th><th>종이</th><th></th></tr>`+
+  D.people.map(p=>{const r=m[p.name],late=r&&r.paper&&r.at>r.paper;return `<tr data-n="${E(p.name)}"><td class="nowrap"><b>${E(p.name)}</b></td><td>${E(r?.subj||p.subj)}</td>`+(r?`<td>${E([r.emp,r.plan].filter(Boolean).join(' / '))}</td><td>${[r.d1,r.d2,r.d3].map((x,i)=>x?`${i+1}. ${nm(x)}`:'').filter(Boolean).join('<br>')}</td><td>${r.hr==='비담임 희망'?`비담임<br><span class="sub">${E(r.why)}</span><br>`:''}${[r.h1,r.h2,r.h3].filter(Boolean).map(E).join(' → ')}</td><td>${[r.s1,r.s2,r.s3].filter(Boolean).map(E).join(' → ')}</td><td>${r.head==='희망'?[r.b1,r.b2,r.b3].filter(Boolean).map(E).join(' → '):''}</td><td class="nowrap">${E(r.at.slice(5,16))}</td><td class="nowrap"><label style="font-weight:500;margin:0"><input type="checkbox" data-a="paper" ${r.paper?'checked':''}>받음</label>${late?'<span class="late">받은 뒤 수정됨</span>':''}</td><td class="nowrap"><button data-a="see">자세히</button> <button data-a="reset">비밀번호 초기화</button></td>`:
+   `<td colspan="7" class="none">${p.pin?'작성 시작함, 아직 제출하지 않음':'아직 들어오지 않음'}</td><td>${p.pin?'<button data-a="reset">비밀번호 초기화</button>':''}</td>`)+'</tr>'}).join('')+'</table>'}],
+ duty:['업무별 희망',()=>'<table><tr><th>부서</th><th>업무</th><th>1지망</th><th>2지망</th><th>3지망</th></tr>'+DUTIES.flatMap(g=>g.items.map(x=>{const v=g.dept+'_'+x.n,z=!D.rows.some(r=>[r.d1,r.d2,r.d3].includes(v));return `<tr class="${z?'zero':''}"><td class="nowrap">${E(g.dept)}</td><td>${E(x.n)}</td>${cells(['d1','d2','d3'],v)}</tr>`})).join('')+'</table><p class="sub" style="margin-top:8px">붉은 줄은 아직 희망한 사람이 없는 업무입니다.</p>'],
+ home:['담임·교과 학년',()=>'<table><tr><th>담임</th><th>1지망</th><th>2지망</th><th>3지망</th></tr>'+[1,2,3].map(g=>{const R=D.rows;D={...D,rows:R.filter(r=>r.hr==='담임 희망')};const h=`<tr><td>${g}학년</td>${cells(['h1','h2','h3'],g+'학년')}</tr>`;D={...D,rows:R};return h}).join('')+`<tr><td>비담임 희망</td><td colspan="3">${D.rows.filter(r=>r.hr==='비담임 희망').map(r=>`<b>${E(r.name)}</b> ${E(r.why)}`).join('<br>')||'-'}</td></tr></table><br><table><tr><th>교과담임</th><th>1위</th><th>2위</th><th>3위</th></tr>`+[1,2,3].map(g=>`<tr><td>${g}학년</td>${cells(['s1','s2','s3'],g+'학년')}</tr>`).join('')+'</table>'],
+ head:['부장 희망',()=>'<table><tr><th>부장</th><th>1지망</th><th>2지망</th><th>3지망</th></tr>'+'교무기획,연구혁신,창의학력,안전생활,인성복지,보건체육,환경과학,교육정보,진로상담,1학년,2학년,3학년'.split(',').map(b=>`<tr><td>${b}</td>${cells(['b1','b2','b3'],b)}</tr>`).join('')+'</table>']};
+function draw(){const m=by(),no=D.people.filter(p=>!m[p.name]);
+  $('sum').textContent=`제출 ${D.people.length-no.length}명 / ${D.people.length}명 · 종이 받음 ${D.rows.filter(r=>r.paper).length}명`+(D.due.closed?' · 마감됨':'');
+  $('miss').textContent=no.length?'미제출: '+no.map(p=>p.name).join(', '):'모두 제출했습니다.';$('due').value=D.due.text.replace(' ','T');$('sheet').href=D.sheet;
+  $('tabs').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<button data-t="${k}" class="${k===TAB?'on':''}">${v[0]}</button>`).join('');const y=$('view').scrollTop;$('view').innerHTML=VIEWS[TAB][1]();$('view').scrollTop=y}
+$('tabs').onclick=e=>{if(e.target.dataset.t){TAB=e.target.dataset.t;$('view').scrollTop=0;draw()}};
+let arm='';
+$('view').onclick=async e=>{const a=e.target.dataset.a,n=e.target.closest('tr')?.dataset.n;if(!a||!n)return;
+  if(a==='see'){const r=by()[n];$('dT').textContent=n+' 선생님';$('dB').innerHTML=D.cols.filter(c=>r[c[0]]&&c[0]!=='name').map(c=>`<dt>${E(c[1])}</dt><dd>${nm(r[c[0]])}</dd>`).join('');return $('dlg').showModal()}
+  if(a==='reset'&&arm!==n){arm=n;e.target.textContent='한 번 더 누르면 초기화';setTimeout(()=>{if(arm===n){arm='';draw()}},5000);return}
+  e.target.disabled=true;arm='';const r=await call(a==='paper'?{action:'hm_admin_paper',name:n,on:e.target.checked}:{action:'hm_admin_reset',name:n});
+  if(!r.ok){say(r.msg,true);return draw()}if(a==='paper'){D.rows.find(x=>x.name===n).paper=r.paper;say('');draw()}else{say(n+' 선생님의 비밀번호를 지웠습니다. 다시 들어와 새 4자리를 정하면 됩니다. 제출한 내용은 그대로 있습니다.');D.people.find(x=>x.name===n).pin=false;draw()}};
+$('dX').onclick=()=>$('dlg').close();
+$('dueB').onclick=async()=>{const r=await call({action:'hm_admin_due',due:$('due').value.replace('T',' ').slice(0,16)});if(!r.ok)return say(r.msg,true);D.due=r.due;draw();say('마감을 바꿨습니다.')};
+$('addB').onclick=async()=>{const r=await call({action:'hm_admin_add',name:$('an').value,subj:$('as').value});if(!r.ok)return say(r.msg,true);$('an').value=$('as').value='';await load();say('명단에 추가했습니다.')};
+$('csv').onclick=()=>{const q=s=>{s=String(s??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'},a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+[D.cols.map(c=>q(c[1])),...D.rows.map(r=>D.cols.map(c=>q(r[c[0]])))].map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.download='2027 업무희망원 응답.csv';a.click()};
+$('re').onclick=load;
+if(window.HM_KEY){load()}else{
+ const {initializeApp}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+ const auth=A.getAuth(initializeApp({apiKey:'AIzaSyDQCGNSR5iAl4Q83JXfF5sDXNCV357ox2I',authDomain:'guwol-staff-home.firebaseapp.com',projectId:'guwol-staff-home',appId:'1:276175836227:web:a54ad23197eab7c6f970f6'}));
+ $('in').onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>{if(e.code!=='auth/popup-closed-by-user')$('gate').textContent='로그인하지 못했습니다: '+e.message});$('out').onclick=()=>A.signOut(auth);
+ A.onAuthStateChanged(auth,u=>{$('in').hidden=!!u;$('out').hidden=!u;$('who').textContent=u?.displayName||'';token=async()=>u?u.getIdToken():'';D=null;if(u)load();else{$('app').hidden=true;$('re').hidden=true;$('gate').hidden=false;$('gate').textContent='교감·교무기획부장 계정으로 로그인하면 보입니다.'}});
+}
+</script></body></html>
