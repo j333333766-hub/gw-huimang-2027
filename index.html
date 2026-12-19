@@ -1,55 +1,63 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>2027학년도 학급담임 및 업무 희망원</title><link rel="stylesheet" href="style.css?v=1"></head><body>
-<header><div><h1>2027학년도 학급담임 및 업무 희망원</h1><span id="who"></span></div></header>
+<title>2027학년도 학급담임 및 업무 희망원</title><meta name="theme-color" content="#173f35"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="style.css?v=3"></head><body>
+<div class="app" id="app">
+<aside class="side"><div class="brand"><p class="school">구월중학교 교무기획부</p><h1>2027학년도 <br>학급담임 및 업무 희망원</h1></div>
+  <p class="due">제출 마감 <b id="due">12월 25일(금) 23:59</b></p>
+  <nav id="nav" hidden aria-label="작성 항목"><p class="me" id="who"></p><ol><li><a href="#sec1" data-s="1">인적사항</a></li><li><a href="#sec2" data-s="2">보직 희망</a></li><li><a href="#sec3" data-s="3">업무분장 희망</a></li><li><a href="#sec4" data-s="4">담임 희망</a></li><li><a href="#sec5" data-s="5">교과담임 희망 학년</a></li><li><a href="#sec6" data-s="6">최근 5년 경력</a></li><li><a href="#sec7" data-s="7">기타</a></li></ol></nav>
+</aside>
 <main>
-<div class="note">업무 목록은 <b>2026학년도 업무분장을 기준</b>으로 합니다. 2027학년도 업무분장을 조정하는 과정에서 부서와 업무의 이름, 내용, 담당 인원이 바뀔 수 있습니다.</div>
-<form class="card" id="login">
-  <h2>이름과 비밀번호로 시작하기</h2>
-  <p>제출 마감: <b id="due">12월 25일(금) 23:59</b></p>
-  <p>처음이면 앞으로 쓸 숫자 4자리를 직접 정해 입력하세요. 수정할 때도 같은 4자리가 필요합니다.</p>
+<form id="login">
+  <div class="lead"><h2>이름과 비밀번호로 시작하기</h2><p>처음이면 앞으로 쓸 숫자 4자리를 직접 정해 입력하세요. 수정할 때도 같은 4자리가 필요합니다.</p></div>
   <div class="g2"><div class="f"><label for="nm">이름</label><input id="nm" autocomplete="off" maxlength="20" required></div>
-  <div class="f"><label for="pw">비밀번호(숫자 4자리)</label><input id="pw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required></div></div>
-  <div class="f" id="pw2box" hidden><label for="pw2">비밀번호 한 번 더</label><input id="pw2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="max-width:260px"></div>
+  <div class="f"><label for="pw">비밀번호 <small>숫자 4자리</small></label><input id="pw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required></div></div>
+  <div class="f" id="pw2box" hidden><label for="pw2">비밀번호 한 번 더</label><input id="pw2" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div>
   <p class="msg" id="lmsg" role="status"></p>
-  <button class="main" id="lbtn">시작하기</button>
+  <button class="main wide" id="lbtn">시작하기</button>
+  <p class="notice">업무 목록은 2026학년도 업무분장을 기준으로 합니다. 2027학년도 업무분장을 조정하는 과정에서 부서와 업무의 이름, 내용, 담당 인원이 바뀔 수 있습니다.</p>
 </form>
 <form id="form" hidden novalidate>
-  <div class="card"><h2>1. 인적사항</h2>
-    <div class="g2">
-      <div class="f"><label for="subj">담당 교과 <span class="req">*</span></label><input id="subj" maxlength="12"></div>
-      <div class="f"><label for="phone">연락처 <span class="req">*</span></label><input id="phone" inputmode="tel" maxlength="13" placeholder="010-0000-0000"></div>
-      <div class="f"><label for="arrive">본교 부임일 <span class="req">*</span></label><input id="arrive" type="date" min="1980-01-01" max="2027-03-01"></div>
-      <div class="f"><label for="years">본교 근무년수(2027. 2. 28. 기준)</label><input id="years" maxlength="10" placeholder="부임일을 넣으면 계산됩니다"></div>
-    </div>
-    <div class="f pick" id="g_emp"><label style="display:block;font-size:14px;font-weight:600">재직 구분 <span class="req">*</span></label><label><input type="radio" name="emp" value="정규">정규</label><label><input type="radio" name="emp" value="기간제">기간제</label></div>
-    <div class="pick"><label style="display:block;font-size:14px;font-weight:600">2027학년도에 해당하면 선택</label><label><input type="checkbox" name="plan" value="전출">전출 예정</label><label><input type="checkbox" name="plan" value="휴직">휴직</label><label><input type="checkbox" name="plan" value="복직">복직</label></div>
-    <p class="sub" id="away" hidden>전출 예정이나 휴직이면 아래 희망 칸은 비워 두어도 제출할 수 있습니다.</p>
-  </div>
-  <div class="card"><h2>2. 업무분장 희망</h2><p class="sub">2026학년도 업무 기준이며, 조정 과정에서 바뀔 수 있습니다.</p><div id="duties"></div></div>
-  <div class="card"><h2>3. 담임 희망</h2>
-    <div class="pick f" id="g_hr"><label><input type="radio" name="hr" value="담임 희망">담임 희망</label><label><input type="radio" name="hr" value="비담임 희망">비담임 희망</label></div>
-    <div class="f" id="whybox" hidden><label for="why">비담임 희망 사유 <span class="req">*</span></label><input id="why" maxlength="40"></div>
-    <p class="sub" id="hnote" hidden>담임을 맡게 될 경우 희망하는 학년이 있으면 적어 주세요(선택).</p>
-    <div class="g3" data-rank="h" data-opts="1학년,2학년,3학년" data-label="지망"></div></div>
-  <div class="card"><h2>4. 교과담임 희망 학년</h2><div class="g3" data-rank="s" data-opts="1학년,2학년,3학년" data-label="위"></div></div>
-  <div class="card"><h2>5. 부장교사 희망</h2>
-    <div class="pick f" id="g_head"><label><input type="radio" name="head" value="희망">희망</label><label><input type="radio" name="head" value="비희망">희망하지 않음</label></div>
-    <div id="headbox" hidden><div class="g3" data-rank="b" data-opts="교무기획,연구혁신,창의학력,안전생활,인성복지,보건체육,환경과학,교육정보,진로상담,1학년,2학년,3학년" data-label="지망"></div></div></div>
-  <div class="card"><h2>6. 최근 5년 경력</h2><p class="sub">한 줄에 하나씩 적습니다. 예) 2026 교무기획부 기획/인사</p><div id="career"></div></div>
-  <div class="card"><h2>7. 기타</h2>
-    <div class="f"><label for="etc">업무분장에 참고할 사항</label><textarea id="etc" rows="2" maxlength="80" placeholder="연수, 대학원, 육아시간 등"></textarea></div>
-    <div class="f"><label for="award">최근 표창</label><input id="award" maxlength="30"></div></div>
-  <div class="card"><h2>8. 제출하고 출력하기</h2>
-    <p class="sub">희망대로 되지 않을 수도 있다는 점을 양지하여 주시기 바랍니다.</p>
-    <p class="msg" id="smsg" role="status"></p>
-    <p><button class="main" id="save">제출하기</button></p>
-    <div id="after" hidden><p>제출한 내용이 채워진 한글 파일을 내려받아 <b>출력하고 서명한 뒤 교무기획부로 내 주세요.</b></p>
-      <button type="button" id="dl">한글 파일(hwpx) 내려받기</button><p class="sub" id="dlnote" style="margin-top:8px"></p></div>
-  </div>
+    <section class="sec" id="sec1"><div class="sh"><span class="no">1</span><div><h2>인적사항</h2></div></div>
+      <div class="g2">
+        <div class="f"><label for="subj">담당 교과 <span class="req" title="필수">*</span></label><input id="subj" maxlength="12"></div>
+        <div class="f"><label for="phone">연락처 <span class="req" title="필수">*</span></label><input id="phone" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000"></div>
+        <div class="f"><label for="arrive">본교 부임일 <span class="req" title="필수">*</span></label><input id="arrive" type="date" min="1980-01-01" max="2027-03-01"></div>
+        <div class="f"><label for="years">본교 근무년수 <small>2027. 2. 28. 기준</small></label><input id="years" maxlength="10" placeholder="부임일을 넣으면 계산됩니다"></div>
+      </div>
+      <div class="g2"><div class="f"><span class="lab">재직 구분 <span class="req" title="필수">*</span></span><div class="seg" id="g_emp"><label><input type="radio" name="emp" value="정규"><span>정규</span></label><label><input type="radio" name="emp" value="기간제"><span>기간제</span></label></div></div>
+      <div class="f"><span class="lab">2027학년도 변동 <small>해당할 때만</small></span><div class="seg" id="g_plan"><label><input type="checkbox" name="plan" value="전출"><span>전출 예정</span></label><label><input type="checkbox" name="plan" value="휴직"><span>휴직</span></label><label><input type="checkbox" name="plan" value="복직"><span>복직</span></label></div></div></div>
+      <p class="tip" id="away" hidden>전출 예정이나 휴직이면 아래 희망 칸은 비워 두어도 제출할 수 있습니다.</p>
+    </section>
+    <section class="sec" id="sec2"><div class="sh"><span class="no">2</span><div><h2>보직 희망</h2><p class="sub">부장교사를 맡을 뜻이 있는지 먼저 알려 주세요.</p></div></div>
+      <div class="f"><span class="lab">보직(부장교사) <span class="req" title="필수">*</span></span><div class="seg" id="g_head"><label><input type="radio" name="head" value="희망"><span>희망함</span></label><label><input type="radio" name="head" value="비희망"><span>희망하지 않음</span></label></div></div>
+      <div id="headbox" hidden><div class="g3" data-rank="b" data-opts="교무기획,연구혁신,창의학력,안전생활,인성복지,보건체육,환경과학,교육정보,진로상담,1학년,2학년,3학년" data-label="지망"></div></div>
+    </section>
+    <section class="sec" id="sec3"><div class="sh"><span class="no">3</span><div><h2>업무분장 희망</h2><p class="sub">2026학년도 업무 기준이며, 업무분장 조정 과정에서 바뀔 수 있습니다.</p></div></div>
+      <p class="tip" id="headtip" hidden>보직을 희망하셨습니다. 여기에는 <b>보직을 맡지 않게 될 경우</b> 희망하는 업무를 골라 주세요.</p>
+      <div id="duties"></div>
+    </section>
+    <section class="sec" id="sec4"><div class="sh"><span class="no">4</span><div><h2>담임 희망</h2></div></div>
+      <div class="f"><span class="lab">담임 여부 <span class="req" title="필수">*</span></span><div class="seg" id="g_hr"><label><input type="radio" name="hr" value="담임 희망"><span>담임 희망</span></label><label><input type="radio" name="hr" value="비담임 희망"><span>비담임 희망</span></label></div></div>
+      <div class="f" id="whybox" hidden><label for="why">비담임 희망 사유 <span class="req" title="필수">*</span></label><input id="why" maxlength="40"></div>
+      <p class="sub" id="hnote" hidden>담임을 맡게 될 경우 희망하는 학년이 있으면 골라 주세요(선택).</p>
+      <div class="g3" data-rank="h" data-opts="1학년,2학년,3학년" data-label="지망"></div>
+    </section>
+    <section class="sec" id="sec5"><div class="sh"><span class="no">5</span><div><h2>교과담임 희망 학년</h2></div></div>
+      <div class="g3" data-rank="s" data-opts="1학년,2학년,3학년" data-label="위"></div>
+    </section>
+    <section class="sec" id="sec6"><div class="sh"><span class="no">6</span><div><h2>최근 5년 경력</h2><p class="sub">한 줄에 하나씩 적습니다. 예) 2026 교무기획부 기획/인사</p></div></div>
+      <div id="career"></div>
+    </section>
+    <section class="sec" id="sec7"><div class="sh"><span class="no">7</span><div><h2>기타</h2></div></div>
+      <div class="f"><label for="etc">업무분장에 참고할 사항</label><textarea id="etc" rows="3" maxlength="80" placeholder="연수, 대학원, 육아시간 등"></textarea></div>
+      <div class="f"><label for="award">최근 표창</label><input id="award" maxlength="30"></div>
+    </section>
+  <p class="notice">희망대로 되지 않을 수도 있다는 점을 양지하여 주시기 바랍니다. 제출한 뒤에는 <b>출력해서 서명하고 교무기획부로 내 주세요.</b></p>
+  <div class="bar"><div class="barin"><div class="st"><p class="msg" id="smsg" role="status"></p><p class="sub" id="dlnote"></p></div>
+    <div class="btns"><button type="button" id="dl" hidden>한글 파일</button><button type="button" id="prt">출력하기</button><button class="main" id="save">제출하기</button></div></div></div>
 </form>
-</main>
-<script src="lib/jszip.min.js"></script><script src="duties.js?v=1"></script><script src="hwpx.js?v=1"></script>
+</main></div>
+<script src="lib/jszip.min.js"></script><script src="duties.js?v=1"></script><script src="print.js?v=2"></script><script src="hwpx.js?v=3"></script>
 <script>
 const API=window.HM_API||'https://script.google.com/macros/s/AKfycbwW_Q7a6Bo-d7R-WkmeBObeO50aNnJj0hALXDH_qjAvKa_7nZxz9jG7DysskeoXvQiT/exec';
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -58,10 +66,10 @@ const radio=n=>document.querySelector(`input[name=${n}]:checked`)?.value||'',set
 const DEPT={교무:'교무기획부',연구:'연구혁신부',창의:'창의학력부',안전:'안전생활부',인성:'인성복지부',정보:'교육정보부',과학:'환경과학부',체육:'보건체육부',진로:'진로상담부'};
 let ME=null,MINE=null,DIRTY=false,CLOSED=false;
 // 칸 만들기
-$('duties').innerHTML=[1,2,3].map(i=>`<div class="duty"><b>${i}지망${i===1?' <span class="req">*</span>':''}</b><select id="d${i}" aria-label="업무 ${i}지망"><option value="">선택</option>${DUTIES.map(g=>`<optgroup label="${E(g.dept)}">${g.items.map(x=>`<option value="${E(g.dept+'_'+x.n)}">${E(g.dept)} ${E(x.n)}</option>`).join('')}</optgroup>`).join('')}</select><div class="desc" id="dd${i}" hidden></div></div>`).join('');
+$('duties').innerHTML=[1,2,3].map(i=>`<div class="duty f"><label for="d${i}">${i}지망${i===1?' <span class="req" title="필수">*</span>':''}</label><select id="d${i}"><option value="">선택</option>${DUTIES.map(g=>`<optgroup label="${E(g.dept)}">${g.items.map(x=>`<option value="${E(g.dept+'_'+x.n)}">${E(g.dept)} ${E(x.n)}</option>`).join('')}</optgroup>`).join('')}</select><div class="desc" id="dd${i}" hidden></div></div>`).join('');
 document.querySelectorAll('[data-rank]').forEach(b=>{const k=b.dataset.rank;b.innerHTML=[1,2,3].map(i=>`<div class="f"><label for="${k}${i}">${i}${b.dataset.label}</label><select id="${k}${i}"><option value="">선택</option>${b.dataset.opts.split(',').map(o=>`<option>${o}</option>`).join('')}</select></div>`).join('')});
-$('career').innerHTML=[['w','부서·업무'],['k','부장'],['r','담임']].map(([k,n])=>`<div class="f"><label>구월중 ${n} 경력 (총 <input id="${k}t" inputmode="numeric" maxlength="2" aria-label="${n} 경력 총 년수" style="width:56px;min-height:34px;padding:4px 8px"> 년)</label>${[1,2,3].map(i=>`<input id="${k}${i}" maxlength="28" aria-label="${n} 경력 ${i}" style="margin-bottom:6px">`).join('')}</div>`).join('')+
- `<details id="xbox"><summary>최근 5년 안에 다른 학교에서 근무했으면 여기에 적기</summary><div style="margin-top:10px">${[['w','업무'],['k','부장'],['r','담임']].map(([k,n])=>`<div class="f"><label>이전 학교 ${n} 경력</label>${[1,2].map(i=>`<input id="${k}x${i}" maxlength="20" aria-label="이전 학교 ${n} 경력 ${i}" style="margin-bottom:6px">`).join('')}</div>`).join('')}</div></details>`;
+$('career').innerHTML=`<div class="cg">${[['w','부서·업무'],['k','부장'],['r','담임']].map(([k,n])=>`<fieldset><legend>${n}</legend><div class="tot"><label for="${k}t">구월중 총</label><input id="${k}t" inputmode="numeric" maxlength="2"><span>년</span></div>${[1,2,3].map(i=>`<input id="${k}${i}" maxlength="28" aria-label="구월중 ${n} 경력 ${i}">`).join('')}</fieldset>`).join('')}</div>`+
+ `<details id="xbox"><summary>최근 5년 안에 다른 학교에서 근무했으면 여기에 적기</summary><div class="cg">${[['w','부서·업무'],['k','부장'],['r','담임']].map(([k,n])=>`<fieldset><legend>이전 학교 ${n}</legend>${[1,2].map(i=>`<input id="${k}x${i}" maxlength="20" aria-label="이전 학교 ${n} 경력 ${i}">`).join('')}</fieldset>`).join('')}</div></details>`;
 const IDS=['subj','phone','arrive','years','d1','d2','d3','h1','h2','h3','why','s1','s2','s3','b1','b2','b3',...['w','k','r'].flatMap(k=>[k+'t',k+'1',k+'2',k+'3',k+'x1',k+'x2']),'etc','award'];
 const read=()=>{const o={};IDS.forEach(i=>o[i]=$(i).value.trim());o.emp=radio('emp');o.hr=radio('hr');o.head=radio('head');o.plan=[...document.querySelectorAll('input[name=plan]:checked')].map(x=>x.value).join(', ');if(o.hr!=='비담임 희망')o.why='';if(o.head!=='희망')o.b1=o.b2=o.b3='';return o};
 const fill=o=>{IDS.forEach(i=>{$(i).value=o[i]||'';if(o[i]&&$(i).tagName==='SELECT'&&!$(i).value){$(i).add(new Option(o[i].replace('_',' '),o[i]));$(i).value=o[i]}});['emp','hr','head'].forEach(n=>setRadio(n,o[n]));document.querySelectorAll('input[name=plan]').forEach(x=>x.checked=String(o.plan||'').includes(x.value));if(['wx1','kx1','rx1'].some(k=>o[k]))$('xbox').open=true};
@@ -71,22 +79,25 @@ function paint(){
   ['d','h','s','b'].forEach(k=>{const v=[1,2,3].map(i=>$(k+i).value);[1,2,3].forEach(i=>[...$(k+i).options].forEach(o=>o.disabled=!!o.value&&v.some((x,j)=>j!==i-1&&x===o.value)))});
   const non=radio('hr')==='비담임 희망';$('whybox').hidden=!non;$('hnote').hidden=!non;$('headbox').hidden=radio('head')!=='희망';
   $('away').hidden=!/전출|휴직/.test(read().plan);
-  $('after').hidden=!MINE;$('dl').disabled=DIRTY;
-  $('save').textContent=MINE?'수정해서 다시 제출하기':'제출하기';$('save').disabled=CLOSED||(MINE&&!DIRTY);
-  $('dlnote').textContent=DIRTY?'고친 내용이 있습니다. 다시 제출한 뒤 내려받아 주세요.':MINE?'마지막 제출: '+MINE.at.slice(0,16)+(+MINE.cnt>1?' · 이미 낸 종이가 있으면 새로 출력해 바꿔 내 주세요.':''):'';
+  $('headtip').hidden=radio('head')!=='희망';
+  $('dl').hidden=!MINE;$('dl').disabled=DIRTY;
+  $('save').textContent=MINE?'다시 제출하기':'제출하기';$('save').disabled=CLOSED||(MINE&&!DIRTY);
+  const m=lack(read()).map(x=>x[0]);document.querySelectorAll('#nav a').forEach(a=>{const k=SEC[a.dataset.s];a.classList.toggle('done',k?!m.some(x=>k.includes(x)):(a.dataset.s==='7'?['etc','award']:IDS.filter(i=>/^[wkr](t|x?\d)$/.test(i))).some(i=>$(i).value.trim()))});
+  $('dlnote').textContent=DIRTY?(MINE?'고친 내용이 아직 제출되지 않았습니다.':m.length?`필수 항목 ${m.length}개가 남았습니다.`:'필수 항목을 모두 적었습니다. 제출해 주세요.'):MINE?'마지막 제출 '+MINE.at.slice(5,16).replace('-','/')+(+MINE.cnt>1?' · 먼저 낸 종이가 있으면 새로 출력해 바꿔 내 주세요.':''):'';
 }
+const SEC={1:['subj','phone','arrive','g_emp'],2:['g_head','b1','b2'],3:['d1','d2'],4:['g_hr','h1','h2','why'],5:['s1','s2']};
 function lack(o){const m=[],away=/전출|휴직/.test(o.plan),q=(c,id,n)=>{if(c)m.push([id,n])};
   q(!o.subj,'subj','담당 교과');q(!/^\d{2,3}-?\d{3,4}-?\d{4}$/.test(o.phone),'phone','연락처');q(!o.arrive,'arrive','부임일');q(!o.emp,'g_emp','재직 구분');
-  if(!away){q(!o.d1,'d1','업무 1지망');q(!o.hr,'g_hr','담임·비담임 희망');q(o.hr==='담임 희망'&&!o.h1,'h1','담임 1지망');q(o.hr==='비담임 희망'&&!o.why,'why','비담임 희망 사유');q(!/보건|상담|사서|특수|진로/.test(o.subj)&&!o.s1,'s1','교과담임 1위');q(!o.head,'g_head','부장교사 희망 여부');q(o.head==='희망'&&!o.b1,'b1','부장 1지망')}
-  ['d','h','s','b'].forEach(k=>{q(!o[k+'1']&&(o[k+'2']||o[k+'3'])&&!m.some(x=>x[0]===k+'1'),k+'1','1지망부터 차례로 선택');q(!o[k+'2']&&o[k+'3'],k+'2','2지망부터 차례로 선택')});return m}
+  if(!away){q(!o.d1,'d1','업무 1지망');q(!o.hr,'g_hr','담임·비담임 희망');q(o.hr==='담임 희망'&&!o.h1,'h1','담임 1지망');q(o.hr==='비담임 희망'&&!o.why,'why','비담임 희망 사유');q(!/보건|상담|사서|특수|진로/.test(o.subj)&&!o.s1,'s1','교과담임 1위');q(!o.head,'g_head','보직 희망 여부');q(o.head==='희망'&&!o.b1,'b1','보직 1지망')}
+  ['d','h','s','b'].forEach(k=>{q(!o[k+'1']&&(o[k+'2']||o[k+'3'])&&!m.some(x=>x[0]===k+'1'),k+'1','1지망부터 차례로 선택');q(!o[k+'2']&&o[k+'3'],k+'2','2지망부터 차례로 선택')});const O=['subj','phone','arrive','g_emp','g_head','b1','b2','d1','d2','g_hr','why','h1','h2','s1','s2'];return m.sort((a,b)=>O.indexOf(a[0])-O.indexOf(b[0]))}
 const say=(id,t,c)=>{$(id).textContent=t;$(id).className='msg '+(c||'')};
 const dueText=d=>{const [a,t]=d.text.split(' '),[y,m,dd]=a.split('-').map(Number);return`${m}월 ${dd}일(${'일월화수목금토'[new Date(y,m-1,dd).getDay()]}) ${t}`};
 function enter(r){MINE=r.mine;CLOSED=r.due.closed;const p=r.pre||{};
   if(MINE)fill(MINE);else{const[a,...b]=String(p.duty||'').split('_'),hd=p.head==='부장',g=/^(\d)-/.exec(p.home||'');
     const subj=/사회|지리/.test(p.subj)?'사회':/과학|물리|화학|생물/.test(p.subj)?'과학':p.subj==='도덕윤리'?'도덕':p.subj;
     fill({subj,w1:p.duty?`2026 ${DEPT[a]||a+'부'} ${b.join('_').replace(/\s*\/\s*/g,'/')}`:'',k1:hd?`2026 ${a}부장`.replace('학년부장','학년부장'):'',r1:g?`2026 ${g[1]}학년 담임`:''})}
-  DIRTY=false;$('login').hidden=true;$('form').hidden=false;$('who').textContent=ME.name+' 선생님';
-  say('smsg',CLOSED?'제출 기간이 끝나 고칠 수 없습니다. 한글 파일은 내려받을 수 있습니다.':MINE?'제출한 내용을 불러왔습니다. 고칠 곳이 있으면 고친 뒤 다시 제출하세요.':'','');paint();scrollTo(0,0)}
+  DIRTY=false;$('login').hidden=true;$('form').hidden=false;$('nav').hidden=false;$('app').classList.add('in');$('who').textContent=ME.name+' 선생님';
+  say('smsg',CLOSED?'제출 기간이 끝나 고칠 수 없습니다. 한글 파일은 내려받을 수 있습니다.':MINE?'제출한 내용입니다. 고치면 다시 제출해 주세요.':'','');paint();scrollTo(0,0)}
 let step='open';
 $('login').onsubmit=async e=>{e.preventDefault();const name=$('nm').value.replace(/\s+/g,''),pin=$('pw').value;
   if(!/^\d{4}$/.test(pin))return say('lmsg','비밀번호는 숫자 4자리로 입력해 주세요.','bad');
@@ -100,11 +111,13 @@ $('form').addEventListener('input',e=>{if(e.target.id==='arrive')$('years').valu
   if(e.target.id==='phone'){const n=$('phone').value.replace(/\D/g,'').slice(0,11);if(n.length===11)$('phone').value=n.replace(/(\d{3})(\d{4})(\d{4})/,'$1-$2-$3')}
   DIRTY=true;document.querySelectorAll('.miss').forEach(x=>x.classList.remove('miss'));if(!CLOSED)say('smsg','');paint()});
 $('form').onsubmit=async e=>{e.preventDefault();if(CLOSED||$('save').disabled)return;const o=read(),m=lack(o);
-  if(m.length){m.forEach(x=>$(x[0]).classList.add('miss'));$(m[0][0]).scrollIntoView({block:'center'});return say('smsg','확인할 칸: '+m.map(x=>x[1]).join(', '),'bad')}
+  if(m.length){m.forEach(x=>$(x[0]).classList.add('miss'));$(m[0][0]).scrollIntoView({block:'center'});return say('smsg','적지 않은 칸: '+m.map(x=>x[1]).join(', '),'bad')}
   $('save').disabled=true;say('smsg','제출하고 있습니다…');const sent=JSON.stringify(o),r=await call({action:'hm_save',...ME,data:o});
   if(!r.ok){say('smsg',r.msg||'제출하지 못했습니다.','bad');if(r.st==='closed')CLOSED=true;return paint()}
-  MINE=r.mine;DIRTY=JSON.stringify(read())!==sent;say('smsg','제출했습니다. 아래에서 한글 파일을 내려받아 출력해 주세요.','ok');paint()};
+  MINE=r.mine;DIRTY=JSON.stringify(read())!==sent;say('smsg','제출했습니다. 출력해서 서명한 뒤 교무기획부로 내 주세요.','ok');paint()};
+$('prt').onclick=()=>{const n=new Date(),z=x=>String(x).padStart(2,'0'),ok=MINE&&!DIRTY;printForm(ok?MINE:{...read(),name:ME.name,at:`${n.getFullYear()}-${z(n.getMonth()+1)}-${z(n.getDate())}`},!ok)};
 $('dl').onclick=()=>downloadHwpx(MINE).catch(e=>say('smsg','파일을 만들지 못했습니다: '+e.message,'bad'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('.sec').forEach(x=>io.observe(x));
 addEventListener('beforeunload',e=>{if(DIRTY)e.preventDefault()});
 call({action:'hm_due'}).then(r=>{if(r.ok){$('due').textContent=dueText(r.due)+(r.due.closed?' (마감됨)':'')}});
 </script></body></html>
